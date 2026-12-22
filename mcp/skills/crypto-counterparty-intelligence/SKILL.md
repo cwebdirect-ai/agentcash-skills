@@ -8,7 +8,8 @@ description: |
   when polling crowded perp positioning in a trading loop. Origin:
   signalexchange.onrender.com. TRIGGERS: token verdict, liquidity band, rug pull,
   token safety, safe to transact, counterparty check, sanctions, OFAC, SDN,
-  perp funding, funding rate, whale transfers, wallet activity.
+  perp funding, funding rate, whale transfers, wallet activity,
+  due diligence report, counterparty report.
 metadata:
   version: 1
 ---
@@ -57,6 +58,25 @@ agentcash.fetch(url="https://signalexchange.onrender.com/v1/perp-funding?symbol=
   then `safe-to-transact` ($0.02) only for names that clear screening.
 - **Positioning loop**: poll `perp-funding?symbol=ALL` ($0.005) on your
   loop cadence; add `whale-transfers` ($0.01) when funding is extreme.
+
+## Completed due-diligence report — $49 / $29 watch / $69 bundle
+
+For a decision-grade evidence pack rather than per-request evidence (e.g. a
+REVIEW on a high-value first transaction), order the completed report:
+https://signalexchange.onrender.com/due-diligence — $49 report, $29 30-day
+monitoring watch (prepaid renewal, no auto-charge), $69 report + watch
+bundle. Direct USDC on Base, no account; signed report URL (HTML + JSON)
+with PROCEED / REVIEW / DO_NOT_PAY verdict, source links and explicit
+limitations. Subjects: token/wallet, counterparty (legal name), website.
+Order: send the plan price in USDC on Base to
+`0x2E97409112Fee700B9EDD3C4F75Ea1eB369e7273`, then
+`GET /orders/challenge?txHash=<tx>&plan=<report|watch|bundle>` and
+`POST /orders` with the payer wallet's EIP-191 signature (exact steps on
+the order page). This is a deliberate buyer purchase, not an x402
+per-request call — do not auto-pay it under a per-request spend cap.
+Verify price/network/payTo from the live 402 challenge before paying any
+per-request endpoint above, and keep your AgentCash per-call cap at or
+below the listed prices ($0.002–$0.02) for loop use.
 
 ## Limits (read before relying)
 
